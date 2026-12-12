@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foxy's Corner · Pokhara</title>
+  <meta name="description" content="Foxy's Corner in Pokhara, Nepal — Food, Art, Music, and Art Space. New website coming soon." />
+  <meta property="og:title" content="Foxy's Corner · Pokhara" />
+  <meta property="og:description" content="Food · Art · Music · Art Space in Pokhara, Nepal." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://foxyscorner.org" />
+  <style>
+    :root {
+      --bg: #0f0d0c;
+      --card: #191513;
+      --text: #f6efe6;
+      --muted: #b9aa9a;
+      --accent: #e8743b;
+      --border: #2c2520;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1f1713 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      line-height: 1.6;
+    }
+    main {
+      width: 100%;
+      max-width: 580px;
+      text-align: center;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 8vw, 3.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+    }
+    h1 span { color: var(--accent); }
+    .location {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 28px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      text-align: left;
+      margin: 0 0 28px;
+    }
+    @media (min-width: 540px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .soon {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text);
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 13px;
+      color: #7c6f64;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="kicker">Food · Art · Music · Art Space</div>
+    <h1>Foxy's <span>Corner</span></h1>
+    <p class="location">Pokhara, Nepal</p>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Kitchen &amp; Drinks</h2>
+        <p>Nepali and international food with healthy options, fresh juices, teas, and warm hospitality.</p>
+      </div>
+      <div class="card">
+        <h2>Live Culture</h2>
+        <p>Weekly live music, ecstatic dance, full moon ceremonies, community markets, art exhibitions, poetry nights, and workshops.</p>
+      </div>
+    </section>
+
+    <p class="soon">Our new website is on the way — see you soon at Foxy's Corner.</p>
+    <footer>foxyscorner.org · Pokhara, Nepal</footer>
+  </main>
+</body>
+</html>
