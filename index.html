@@ -1,122 +1,320 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Foxy's Corner · Pokhara</title>
-  <meta name="description" content="Foxy's Corner in Pokhara, Nepal — Food, Art, Music, and Art Space. New website coming soon." />
-  <meta property="og:title" content="Foxy's Corner · Pokhara" />
-  <meta property="og:description" content="Food · Art · Music · Art Space in Pokhara, Nepal." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://foxyscorner.org" />
-  <style>
-    :root {
-      --bg: #0f0d0c;
-      --card: #191513;
-      --text: #f6efe6;
-      --muted: #b9aa9a;
-      --accent: #e8743b;
-      --border: #2c2520;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #1f1713 0%, var(--bg) 60%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 18px;
-      line-height: 1.6;
-    }
-    main {
-      width: 100%;
-      max-width: 580px;
-      text-align: center;
-    }
-    .kicker {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid var(--border);
-      background: var(--card);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: clamp(2.4rem, 8vw, 3.8rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin: 0 0 12px;
-    }
-    h1 span { color: var(--accent); }
-    .location {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin: 0 0 28px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      text-align: left;
-      margin: 0 0 28px;
-    }
-    @media (min-width: 540px) {
-      .grid { grid-template-columns: 1fr 1fr; }
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .card h2 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      color: var(--text);
-    }
-    .card p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .soon {
-      margin: 0;
-      font-size: 15px;
-      color: var(--text);
-    }
-    footer {
-      margin-top: 28px;
-      font-size: 13px;
-      color: #7c6f64;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Foxy's Corner · Rooftop café & little art gallery · Lakeside, Pokhara</title>
+<meta name="description" content="Rooftop café and little art gallery on Baidam Rd, Lakeside, Pokhara. Home cooking by Foxy, a view over Phewa lake, jam nights and full-moon gatherings.">
+<meta name="theme-color" content="#0B0F24">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Foxy's Corner · Lakeside, Pokhara">
+<meta property="og:description" content="Rooftop café & little art gallery. Home cooking, lake view, jam nights under the full moon.">
+<meta property="og:image" content="/og-1200x630.png"><!-- TODO: 1200×630 cover -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F24'/%3E%3Cpath fill='%23FF8A3D' fill-rule='evenodd' d='M10 8l14 14h16l14-14-3 26-19 24-19-24zM22 32l6 3-6 2zm20 0l-6 3 6 2z'/%3E%3C/svg%3E">
+
+<!-- ============ EDIT ME: all page data lives here (Grokbot replaces values) ============ -->
+<script>
+const D = {
+  name:      "Foxy's Corner",
+  nameNe:    "फक्सीज कर्नर",                       // TODO: verify with native speaker
+  tagline:   "Rooftop café & little art gallery",
+  area:      "Baidam Rd, Lakeside, Pokhara 33700",
+  geo:       [28.221685, 83.955855],
+  mapsUrl:   "https://www.google.com/maps/place/?q=place_id:ChIJs_CtAMCVlTkRAcVU04prECU",
+  phone:     "+9779813637199",                        // TODO: verify
+  whatsapp:  "",                                      // TODO: from owner, e.g. "+9779800000000"
+  viber:     "",                                      // TODO: from owner
+  instagram: "",                                      // TODO: from owner
+  hours: {
+    en: "Daily 09:00–23:00",
+    ne: "दैनिक 09:00–23:00",
+    ru: "Ежедневно 09:00–23:00"
+  },
+  ldHours:   ["Mo-Su 09:00-23:00"],
+  payment:   "cash",                                  // add QR badges only once confirmed
+  rating:    "4.7",
+  nextGathering: "ng",                                // i18n key; replace with a date string, e.g. "Sat 14 Feb · 19:00"
+  menu: [
+    ["Mango Madness", "400", "smoothie bowl"],
+    ["Pork Ribs", "from 390", "2 · 4 · 6 pcs"],
+    ["Teriyaki Chicken Bowl", "520", "Foxy's rice bowl"],
+    ["Mo:Mo", "250", "steamed or fried"],
+    ["Beet & Goat Cheese Salad", "400", "from the garden"],
+    ["Choco Lava Cake", "", "guests' favourite"]
+  ],
+  reviews: [
+    ["The biggest highlight was the owner, Foxy… makes you feel at home.", "Jade S. · Google"],
+    ["The vibes there is immaculate — you've got the views & Tutu to keep you company.", "Chuppa C. · Google"]
+  ]
+};
+</script>
+<!-- ===================================================================================== -->
+
+<script type="application/ld+json" id="ld">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Foxy's Corner","description":"Rooftop café & little art gallery","servesCuisine":["Home cooking","Nepali","Bowls"],"priceRange":"$$","telephone":"+9779813637199","paymentAccepted":"Cash","address":{"@type":"PostalAddress","streetAddress":"Baidam Rd, Lakeside","addressLocality":"Pokhara","postalCode":"33700","addressCountry":"NP"},"geo":{"@type":"GeoCoordinates","latitude":28.221685,"longitude":83.955855},"hasMap":"https://www.google.com/maps/place/?q=place_id:ChIJs_CtAMCVlTkRAcVU04prECU","openingHours":["Mo-Su 09:00-23:00"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","bestRating":"5","ratingCount":"59"}}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+:root{
+  --ink:#0B0F24;--night:#131A3D;--dusk:#1E2756;--moon:#F4E9CF;--text:#EDE6D6;--mute:#A9B0CC;
+  --ember:#FF8A3D;--ember-d:#E86F22;--on-ember:#1A0D04;--line:rgba(237,230,214,.14);
+  --serif:"Cormorant Garamond","Noto Sans Devanagari",Georgia,serif;
+  --sans:Manrope,"Noto Sans Devanagari",system-ui,sans-serif;
+  --mx:76%;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:84px}
+:lang(ne) body,html:lang(ne){--sans:"Noto Sans Devanagari",Manrope,sans-serif}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.mark{width:30px;height:30px;color:var(--ember);flex:none}
+h1,h2,.serif{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.02}
+h2{font-size:clamp(34px,6vw,52px);margin-bottom:18px}
+.hero-copy>.eyebrow{max-width:58%;line-height:1.6}
+.eyebrow{font:700 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ember)}
+:lang(ne) .eyebrow{letter-spacing:.04em;font-size:13px}
+
+/* top bar */
+.top{position:absolute;inset:0 0 auto;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font:600 20px var(--serif)}
+.langs{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:rgba(11,15,36,.5);backdrop-filter:blur(6px)}
+.langs button{all:unset;cursor:pointer;font:600 13px/1 var(--sans);padding:9px 11px;border-radius:99px;color:var(--mute);min-width:24px;text-align:center}
+.langs button[aria-pressed=true]{background:var(--text);color:var(--ink)}
+.langs button:focus-visible,.btn:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+
+/* hero scene */
+.hero{position:relative;overflow:hidden;min-height:100svh;padding:120px 0 230px;isolation:isolate;
+  background:radial-gradient(120% 70% at var(--mx) 12%,#26306a 0,#151c44 38%,var(--ink) 72%)}
+.stars{position:absolute;inset:0 0 35%;z-index:-2;opacity:.85;background:
+ radial-gradient(1.2px 1.2px at 8% 14%,#fff 50%,#0000 51%),radial-gradient(1px 1px at 18% 38%,#fff 50%,#0000 51%),
+ radial-gradient(1.6px 1.6px at 27% 9%,#ffe9c9 50%,#0000 51%),radial-gradient(1px 1px at 36% 27%,#fff 50%,#0000 51%),
+ radial-gradient(1.3px 1.3px at 44% 55%,#fff 50%,#0000 51%),radial-gradient(1px 1px at 52% 18%,#fff 50%,#0000 51%),
+ radial-gradient(1.5px 1.5px at 59% 42%,#fff 50%,#0000 51%),radial-gradient(1px 1px at 64% 6%,#fff 50%,#0000 51%),
+ radial-gradient(1px 1px at 90% 48%,#fff 50%,#0000 51%),radial-gradient(1.4px 1.4px at 95% 8%,#ffe9c9 50%,#0000 51%),
+ radial-gradient(1px 1px at 4% 62%,#fff 50%,#0000 51%),radial-gradient(1.2px 1.2px at 31% 70%,#fff 50%,#0000 51%),
+ radial-gradient(1px 1px at 12% 85%,#fff 50%,#0000 51%),radial-gradient(1px 1px at 70% 66%,#fff 50%,#0000 51%);
+ animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.55}}
+.moon{position:absolute;z-index:-1;--s:clamp(120px,30vw,300px);width:var(--s);height:var(--s);top:clamp(86px,12vh,120px);left:calc(var(--mx) - var(--s)/2);border-radius:50%;
+ background:radial-gradient(circle at 38% 36%,#FFF8E6 0,#F4E9CF 45%,#E3D3B0 78%,#cdb98f 100%);
+ box-shadow:0 0 60px 14px rgba(244,233,207,.22),0 0 180px 60px rgba(244,233,207,.10)}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:.35;background:
+ radial-gradient(14% 12% at 60% 34%,#cbb88f 60%,#0000 62%),radial-gradient(9% 9% at 34% 62%,#d2c09a 60%,#0000 62%),radial-gradient(20% 16% at 66% 70%,#d6c5a0 60%,#0000 62%)}
+.ridge{position:absolute;left:0;right:0;bottom:150px;height:90px;width:100%;z-index:-1;color:#0E1330}
+.lake{position:absolute;left:0;right:0;bottom:0;height:152px;z-index:-1;background:radial-gradient(30% 60% at var(--mx) 0,rgba(244,233,207,.16),#0000 70%),linear-gradient(#18205022,#0B0F24 90%),linear-gradient(#141B42,#0B0F24)}
+.refl{position:absolute;top:2px;left:calc(var(--mx) - var(--rw)/2);--rw:clamp(150px,26vw,280px);width:var(--rw);height:150px;
+ background:repeating-linear-gradient(#FFF3DAe6 0 2px,#0000 2px 8px);
+ -webkit-mask:radial-gradient(50% 100% at 50% 0,#000 20%,#0000 75%);mask:radial-gradient(50% 100% at 50% 0,#000 20%,#0000 75%);
+ animation:sh 4.5s ease-in-out infinite;transform-origin:50% 0}
+.refl.b{background-position:0 4px;opacity:.5;animation-duration:3.2s;animation-direction:reverse}
+@keyframes sh{0%,100%{transform:scaleX(1) translateX(0)}50%{transform:scaleX(.78) translateX(6px)}}
+.hero-copy{position:relative;max-width:640px}
+.hero h1{font-size:clamp(56px,15vw,124px);margin:20vh 0 14px}
+.hero h1 i{font-style:italic;font-weight:500;color:var(--moon)}
+.tag{font:600 15px/1.4 var(--sans);color:var(--text)}
+.tag span{color:var(--mute);font-weight:400}
+.invite{font:italic 500 clamp(24px,5.4vw,34px)/1.2 var(--serif);color:var(--moon);margin:22px 0 28px;max-width:20ch}
+:lang(ne) .invite{font-style:normal;font-size:22px;line-height:1.5}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;font:700 15px var(--sans);text-decoration:none;border:1px solid var(--line);transition:transform .2s,background .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.fire{background:var(--ember);color:var(--on-ember);border-color:var(--ember);box-shadow:0 8px 30px -8px rgba(255,138,61,.6)}
+.btn.fire:hover{background:#FF9B57}
+.btn.ghost:hover{background:rgba(237,230,214,.08)}
+.btn:hover{transform:translateY(-1px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:var(--mute)}
+.meta b{color:var(--ember)}
+
+/* gathering card */
+.gather{position:relative;margin-top:34px;max-width:340px;padding:18px 20px 18px 78px;border-radius:18px;border:1px solid var(--line);
+ background:linear-gradient(135deg,rgba(30,39,86,.85),rgba(19,26,61,.7));backdrop-filter:blur(8px)}
+.gather::before{content:"";position:absolute;left:20px;top:20px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#FFF8E6,#E3D3B0);box-shadow:0 0 18px rgba(244,233,207,.4)}
+.gather strong{display:block;font:600 22px/1.15 var(--serif);margin:6px 0 4px}
+.gather p{font-size:14px;color:var(--mute);line-height:1.45}
+
+/* sections */
+section{padding:68px 0}
+.facts{padding:56px 0;border-bottom:1px solid var(--line)}
+.facts ul{list-style:none;padding:0;display:grid;gap:26px}
+.facts li{display:flex;gap:16px;align-items:center;font:600 24px/1.15 var(--serif)}
+.facts svg{width:50px;height:50px;flex:none;padding:11px;border-radius:50%;border:1px solid rgba(255,138,61,.4);color:var(--ember)}
+.menu ol{list-style:none;padding:0;display:grid;gap:0 56px}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:18px 0;border-bottom:1px dashed var(--line)}
+.menu .n{font:600 25px/1.15 var(--serif)}
+.menu .p{font:700 16px/1.6 var(--sans);color:var(--ember);white-space:nowrap}
+.menu .d{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+.reviews{background:linear-gradient(var(--ink),var(--night) 50%,var(--ink))}
+.rating{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:99px;background:rgba(255,138,61,.12);border:1px solid rgba(255,138,61,.35);font-weight:700;margin-bottom:30px}
+.rating span{color:var(--ember);letter-spacing:2px}
+blockquote{font:italic 500 clamp(26px,5vw,38px)/1.22 var(--serif);color:var(--moon);margin-bottom:30px;max-width:30ch}
+blockquote::before{content:"“";color:var(--ember);margin-right:2px}
+blockquote footer{font:600 13px var(--sans);letter-spacing:.08em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.where dl{display:grid;gap:22px;margin:6px 0 30px}
+.where dt{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+:lang(ne) .where dt{letter-spacing:.02em;font-size:13px}
+.where dd{font:600 22px/1.3 var(--serif);margin:0}
+.contact{text-align:center;border-top:1px solid var(--line)}
+.contact .ctas{justify-content:center;margin-top:8px}
+.contact .btn{min-width:160px}
+footer.site{padding:40px 0 30px;color:var(--mute);font-size:14px;text-align:center}
+footer.site .serif{font-size:24px;color:var(--text);margin-bottom:16px;font-style:italic;font-weight:500}
+footer.site .langs{display:inline-flex;margin:8px 0 18px}
+
+/* sticky mobile bar */
+.dock{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+ background:rgba(11,15,36,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.dock .btn{padding:0 8px;min-height:52px;font-size:14px}
+
+@media (min-width:768px){
+  body{padding-bottom:0}.dock{display:none}
+  .wrap{padding:0 40px}
+  .facts ul{grid-template-columns:repeat(3,1fr)}
+  .menu ol{grid-template-columns:1fr 1fr}
+  .where .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start}
+  .where dl{grid-template-columns:1.5fr 1fr;margin-top:62px}
+  section{padding:96px 0}.hero-copy>.eyebrow{max-width:none}
+  #rev{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .where dl div:first-child{grid-column:1/-1}
+}
+@media (min-width:1100px){
+  :root{--mx:74%}
+  .hero{min-height:760px;padding:150px 0 220px}
+  .hero h1{margin-top:40px}
+  .gather{position:absolute;right:40px;top:450px;margin:0}
+  .moon{top:110px}
+  .ridge{height:120px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <main>
-    <div class="kicker">Food · Art · Music · Art Space</div>
-    <h1>Foxy's <span>Corner</span></h1>
-    <p class="location">Pokhara, Nepal</p>
 
-    <section class="grid">
-      <div class="card">
-        <h2>Kitchen &amp; Drinks</h2>
-        <p>Nepali and international food with healthy options, fresh juices, teas, and warm hospitality.</p>
-      </div>
-      <div class="card">
-        <h2>Live Culture</h2>
-        <p>Weekly live music, ecstatic dance, full moon ceremonies, community markets, art exhibitions, poetry nights, and workshops.</p>
-      </div>
-    </section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fox" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M8 6l16 16h16L56 6l-3 28-21 26L11 34zM21 31l8 4-8 3zm22 0l-8 4 8 3zM29 47h6l-3 4z"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.3-4A8.5 8.5 0 1 1 8.5 19.4z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5" fill="currentColor"/></symbol>
+</svg>
 
-    <p class="soon">Our new website is on the way — see you soon at Foxy's Corner.</p>
-    <footer>foxyscorner.org · Pokhara, Nepal</footer>
-  </main>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><svg class="mark" aria-hidden="true"><use href="#fox"/></svg><span data-d="name">Foxy's Corner</span></a>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-l="en" aria-pressed="true">EN</button><button data-l="ne" aria-pressed="false" lang="ne">नेपाली</button><button data-l="ru" aria-pressed="false" lang="ru">RU</button>
+  </div>
+</div></header>
+
+<main>
+<section class="hero" aria-labelledby="h">
+  <div class="stars"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 120V78l90-22 70 14 110-38 80 26 90-20 60 10 70-40 28-40 14 20 12-16 30 52 80 18 100-24 120 30 90-14 156 34v68z"/></svg>
+  <div class="lake" aria-hidden="true"><div class="refl"></div><div class="refl b"></div></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i="where">Lakeside · Pokhara · Phewa lake</p>
+      <h1>Foxy's <i>Corner</i></h1>
+      <p class="tag"><span data-i="tag">Rooftop café &amp; little art gallery</span> <span>· <span data-i="area">Lakeside, Pokhara</span></span></p>
+      <p class="invite" data-i="invite">Come up for a bowl, stay for the moon over Phewa.</p>
+      <div class="ctas">
+        <a class="btn fire" data-h="tel" href="tel:+9779813637199"><svg><use href="#i-call"/></svg><span data-i="call">Call Foxy</span></a>
+        <a class="btn ghost" href="#where"><svg><use href="#i-pin"/></svg><span data-i="find">Find us</span></a>
+      </div>
+      <p class="meta"><span><b>★ 4.7</b> Google</span><span data-i="daily">Open every day</span><span data-i="since">Since 2024 · new website soon</span></p>
+    </div>
+    <aside class="gather" aria-label="Next gathering">
+      <span class="eyebrow" data-i="ngl">Next gathering</span>
+      <strong data-d="ng">Full moon · ask Foxy</strong>
+      <p data-i="ngp">Jam session and a fire on the rooftop. Bring a friend, everyone’s welcome.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="facts" aria-label="About"><div class="wrap"><ul>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2 15c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M2 19.5c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M5 11l7-7 7 7"/></svg><span data-i="f1">Lake-view rooftop</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg><span data-i="f2">Home cooking by Foxy</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 22c-4 0-6-2.5-6-5.5 0-3.5 3-5 3.5-8.5 2 1.2 3 3 3 4.5 1-1 1.5-2.5 1.5-3.5 2 1.5 4 4 4 7.5 0 3-2 5.5-6 5.5zM19 2.5a3.5 3.5 0 1 0 2.5 5.8A4.2 4.2 0 0 1 19 2.5z"/></svg><span data-i="f3">Jam nights &amp; full-moon gatherings</span></li>
+</ul></div></section>
+
+<section class="menu" aria-labelledby="mh"><div class="wrap">
+  <p class="eyebrow" data-i="mk">From Foxy's kitchen</p>
+  <h2 id="mh" data-i="mh">Foxy's favourites</h2>
+  <ol id="menu"></ol>
+  <p class="note" data-i="mn">Prices in NPR. Ask for the full menu, smoothie bowls and today’s specials.</p>
+</div></section>
+
+<section class="reviews" aria-labelledby="rh"><div class="wrap">
+  <h2 id="rh" data-i="rh">Kind words</h2>
+  <div class="rating"><span aria-hidden="true">★★★★★</span> <b data-d="rating">4.7</b> Google</div>
+  <div id="rev"></div>
+</div></section>
+
+<section class="where" id="where" aria-labelledby="wh"><div class="wrap">
+  <div>
+    <p class="eyebrow" data-i="wk">Up the stairs, above Phewa</p>
+    <h2 id="wh" data-i="wh">Where &amp; when</h2>
+    <a class="btn fire" data-h="maps" href="#" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span data-i="maps">Open in Maps</span></a>
+  </div>
+  <dl>
+    <div><dt data-i="addr">Address</dt><dd data-d="area">Baidam Rd, Lakeside, Pokhara 33700</dd></div>
+    <div><dt data-i="hrs">Hours</dt><dd data-d="hours">Daily 09:00–23:00</dd></div>
+    <div><dt data-i="pay">Payment</dt><dd data-i="cash">Cash</dd></div>
+  </dl>
+</div></section>
+
+<section class="contact" id="contact" aria-labelledby="ch"><div class="wrap">
+  <h2 id="ch" data-i="ch">Say hello</h2>
+  <div class="ctas">
+    <a class="btn fire" data-h="tel" href="tel:+9779813637199"><svg><use href="#i-call"/></svg><span data-i="c1">Call</span></a>
+    <a class="btn ghost" data-h="wa" href="#"><svg><use href="#i-msg"/></svg>WhatsApp</a>
+    <a class="btn ghost" data-h="viber" href="#"><svg><use href="#i-msg"/></svg>Viber</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <svg class="mark" aria-hidden="true" style="width:40px;height:40px"><use href="#fox"/></svg>
+  <p class="serif" data-i="warm">Our full site is warming up 🦊 — see you on the rooftop</p>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-l="en" aria-pressed="true">EN</button><button data-l="ne" aria-pressed="false" lang="ne">नेपाली</button><button data-l="ru" aria-pressed="false" lang="ru">RU</button>
+  </div>
+  <p>© <span id="y">2026</span> Foxy's Corner · Lakeside, Pokhara</p>
+</div></footer>
+
+<nav class="dock" aria-label="Contact">
+  <a class="btn fire" data-h="tel" href="tel:+9779813637199"><svg><use href="#i-call"/></svg><span data-i="c1">Call</span></a>
+  <a class="btn ghost" data-h="wa" href="#"><svg><use href="#i-msg"/></svg>WhatsApp</a>
+  <a class="btn ghost" data-h="viber" href="#"><svg><use href="#i-msg"/></svg>Viber</a>
+</nav>
+
+<script>
+/* i18n · NE strings are drafts: verify with a native speaker before publishing */
+const T={
+ne:{where:"लेकसाइड · पोखरा · फेवा ताल",tag:"छतमाथिको क्याफे र सानो कला ग्यालेरी",area:"लेकसाइड, पोखरा",invite:"खानाका लागि आउनुहोस्, फेवामाथिको जून हेर्न बस्नुहोस्।",call:"फोन गर्नुहोस्",find:"हामीलाई कहाँ भेट्ने",daily:"हरेक दिन खुला",since:"२०२४ देखि · नयाँ वेबसाइट छिट्टै",ngl:"अर्को भेला",ng:"पूर्णिमा · फक्सीलाई सोध्नुहोस्",ngp:"छतमा ज्याम सेसन र आगो। साथी लिएर आउनुहोस्, सबैलाई स्वागत छ।",f1:"फेवा तालतर्फ हेर्ने छत",f2:"फक्सीको घरेलु खाना",f3:"ज्याम साँझ र पूर्णिमा भेला",mk:"फक्सीको भान्साबाट",mh:"विशेष परिकार",mn:"मूल्य नेपाली रुपैयाँमा। पूरा मेनु र आजका विशेष परिकार सोध्नुहोस्।",from:"देखि",ask:"सोध्नुहोस्",rh:"पाहुनाका शब्द",wk:"फेवामाथि, सिँढी चढेर",wh:"कहाँ र कहिले",maps:"नक्सामा खोल्नुहोस्",addr:"ठेगाना",hrs:"खुल्ने समय",pay:"भुक्तानी",cash:"नगद",ch:"सम्पर्क गर्नुहोस्",c1:"फोन",warm:"हाम्रो पूरा वेबसाइट तयार हुँदैछ 🦊 — छतमा भेटौँला"},
+ru:{where:"Лейксайд · Покхара · озеро Фева",tag:"Кафе на крыше и маленькая арт-галерея",area:"Лейксайд, Покхара",invite:"Заходите на боул — оставайтесь до луны над Фева.",call:"Позвонить Foxy",find:"Как нас найти",daily:"Открыто каждый день",since:"С 2024 года · новый сайт скоро",ngl:"Ближайшая встреча",ng:"Полнолуние · спросите Foxy",ngp:"Джем и огонь на крыше. Приходите с друзьями, рады всем.",f1:"Руфтоп с видом на озеро",f2:"Домашняя кухня от Foxy",f3:"Джемы и встречи в полнолуние",mk:"С кухни Foxy",mh:"Фирменное",mn:"Цены в непальских рупиях. Спросите полное меню, смузи-боулы и блюдо дня.",from:"от",ask:"уточните",rh:"Отзывы гостей",wk:"Наверх по лестнице, над Фева",wh:"Где и когда",maps:"Открыть на карте",addr:"Адрес",hrs:"Часы",pay:"Оплата",cash:"Наличные",ch:"Связаться",c1:"Позвонить",warm:"Полный сайт ещё разогревается 🦊 — увидимся на крыше"}},
+$=s=>document.querySelectorAll(s),E={},n=p=>p.replace(/\D/g,"");
+$("[data-i]").forEach(e=>E[e.dataset.i]=e.innerHTML);
+E.from="from";E.ask="ask us";E.ng="Full moon · ask Foxy";
+function go(l){const t=l=="en"?E:Object.assign({},E,T[l]);document.documentElement.lang=l;
+$("[data-i]").forEach(e=>e.innerHTML=t[e.dataset.i]);
+$("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l));
+const g=D.nextGathering;$("[data-d=ng]")[0].textContent=t[g]||g;
+$("[data-d=hours]")[0].textContent=D.hours[l]||D.hours.en;
+document.getElementById("menu").innerHTML=D.menu.map(([a,p,d])=>`<li><span class="n">${a}</span><span class="p">${p?p.replace("from",t.from):t.ask}</span><span class="d">${d}</span></li>`).join("");
+try{localStorage.lang=l}catch(e){}}
+$("[data-d=name]")[0].textContent=D.name;$("[data-d=area]")[0].textContent=D.area;$("[data-d=rating]")[0].textContent=D.rating;
+const H={tel:"tel:"+D.phone,maps:D.mapsUrl,wa:D.whatsapp?"https://wa.me/"+n(D.whatsapp):"#",viber:D.viber?"viber://chat?number=%2B"+n(D.viber):"#"};
+$("[data-h]").forEach(a=>{a.href=H[a.dataset.h];if(a.getAttribute("href")=="#")a.title="TODO: number from owner"});
+document.getElementById("rev").innerHTML=D.reviews.map(([q,a])=>`<blockquote>${q}<footer>${a}</footer></blockquote>`).join("");
+const L=JSON.parse(document.getElementById("ld").textContent);Object.assign(L,{name:D.name,telephone:D.phone,hasMap:D.mapsUrl,openingHours:D.ldHours,geo:{"@type":"GeoCoordinates",latitude:D.geo[0],longitude:D.geo[1]}});L.aggregateRating.ratingValue=D.rating;document.getElementById("ld").textContent=JSON.stringify(L);
+document.getElementById("y").textContent=new Date().getFullYear();
+$("[data-l]").forEach(b=>b.onclick=()=>go(b.dataset.l));
+let q=new URLSearchParams(location.search).get("lang");try{q=q||localStorage.lang}catch(e){}go(T[q]?q:"en");
+</script>
 </body>
 </html>
